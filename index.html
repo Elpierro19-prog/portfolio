@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LOCOH Eco Pierrick Evrard | Portfolio</title>
+<meta name="description" content="Portfolio de LOCOH Eco Pierrick Evrard, étudiant en informatique à l’IAI-Togo : programmation, réseaux Cisco CCNA et e-commerce.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="barre"></div>
+<header>
+  <div class="wrap">
+    <nav id="menu">
+      <ul>
+        <li><a href="#about">À propos</a></li>
+        <li><a href="#skills">Compétences</a></li>
+        <li><a href="#network">Réseaux</a></li>
+        <li><a href="#projects">Projets</a></li>
+        <li><a href="#path">Parcours</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <button id="mode" type="button">🌙 Sombre</button>
+    <button id="burger" aria-label="Ouvrir le menu" aria-expanded="false">Menu</button>
+  </div>
+</header>
+
+<main>
+<section id="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="hello">Salut, je suis</p>
+      <h1 id="nom" aria-label="LOCOH Eco Pierrick Evrard">LOCOH Eco Pierrick Evrard</h1>
+      <p class="role">Étudiant en informatique, <span id="typed"></span><i class="caret"></i></p>
+      <div class="chips">
+        <a class="chip hot" href="#path">Formation e-commerce</a>
+        <a class="chip" href="#network">Cisco CCNA</a>
+        <a class="chip" href="#skills">Python · C · SQL</a>
+      </div>
+      <div class="btns">
+        <a class="btn" href="#projects">Voir mes projets</a>
+        <a class="btn vide" href="CV-Pierrick-Locoh.pdf" download>Mon CV</a>
+        <a class="btn vide" href="#contact">Me contacter</a>
+      </div>
+    </div>
+    <div class="visual" aria-hidden="true">
+      <div class="blob"></div>
+      <div class="ring"></div>
+      <img class="me" src="images/photo.webp" alt="" width="794" height="1100">
+      <div class="px" data-d="26" style="left:2%;top:10%"><div class="bd" style="--c1:#306998;--c2:#FFD43B">Py</div></div>
+      <div class="px" data-d="40" style="right:0;top:4%"><div class="bd" style="--c1:#00599C;--c2:#fff;animation-delay:-2s">C++</div></div>
+      <div class="px" data-d="18" style="left:-4%;top:42%"><div class="bd" style="--c1:#5C6BC0;--c2:#fff;animation-delay:-4s">C</div></div>
+      <div class="px" data-d="34" style="right:-3%;top:36%"><div class="bd" style="--c1:#68217A;--c2:#fff;animation-delay:-1s">C#</div></div>
+      <div class="px" data-d="22" style="left:4%;bottom:14%"><div class="bd" style="--c1:#E48E00;--c2:#fff;animation-delay:-3s">SQL</div></div>
+      <div class="px" data-d="30" style="right:4%;bottom:10%"><div class="bd" style="--c1:#F7DF1E;--c2:#111;animation-delay:-5s">JS</div></div>
+      <div class="px" data-d="44" style="left:34%;top:-4%"><div class="bd ic" style="--c1:var(--b);--c2:#fff;animation-delay:-2.5s"><svg viewBox="0 0 24 24"><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 17h.01M11 17h.01M8 10a6 6 0 0 1 8 0M5.5 7.5a10 10 0 0 1 13 0"/></svg></div></div>
+      <div class="px" data-d="28" style="left:36%;bottom:-7%"><div class="bd ic" style="--c1:var(--a);--c2:var(--onA);animation-delay:-3.5s"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 10.2a2 2 0 0 0 2 1.6h7.2a2 2 0 0 0 2-1.5L20 8H6"/><circle cx="10" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg></div></div>
+      <div class="px" data-d="36" style="right:-6%;top:64%"><div class="bd ic" style="--c1:#12121a;--c2:#D7FF3A;animation-delay:-1.5s"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="8" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8 7l8 1M7 8l4 8M17 10l-4 6"/></svg></div></div>
+    </div>
+  </div>
+  <div class="marquee" aria-hidden="true"><div class="piste"></div></div>
+</section>
+
+<section id="about">
+  <div class="wrap about">
+    <div class="reveal">
+      <h2>À propos</h2>
+      <p>Je m’appelle LOCOH Eco Pierrick Evrard. J’étudie l’informatique à l’Institut Africain d’Informatique (IAI-Togo), en deuxième année.</p>
+      <p>Je maîtrise l’algorithmique et plusieurs langages de programmation. Je me forme aux réseaux avec Cisco CCNA, et j’ai aussi suivi une formation en e-commerce, ce qui me donne un œil sur la technique comme sur la vente en ligne.</p>
+    </div>
+    <div class="facts reveal">
+      <div class="fact"><small>École</small><strong>IAI-Togo</strong></div>
+      <div class="fact"><small>Niveau</small><strong>2e année d’informatique</strong></div>
+      <div class="fact"><small>Localisation</small><strong>Togo</strong></div>
+    </div>
+  </div>
+  <div class="wrap stats reveal">
+    <div><b data-to="1" data-suf="er">1er</b><span>sur 48 étudiants, 1re année</span></div>
+    <div><b data-to="16.35" data-dec="2">16,35</b><span>moyenne annuelle sur 20</span></div>
+    <div><b data-to="60" data-suf="/60">60/60</b><span>crédits validés</span></div>
+  </div>
+</section>
+
+<div class="bande" aria-hidden="true"></div>
+
+<section id="skills">
+  <div class="wrap reveal">
+    <h2>Compétences</h2>
+    <p class="lead">Touche une catégorie pour filtrer.</p>
+    <div class="filters" id="filtres"></div>
+    <div class="skills" id="grille"></div>
+  </div>
+</section>
+
+<section id="network">
+  <div class="wrap reveal">
+    <h2>Réseaux</h2>
+    <p class="lead">Je me forme avec Cisco CCNA : commutation, VLAN, adresses MAC et commandes Cisco IOS. Regarde les paquets circuler, puis touche une couche du modèle OSI.</p>
+    <svg class="topo" viewBox="0 0 640 210" role="img" aria-label="Schéma d’un réseau avec des paquets qui circulent">
+      <g class="liens">
+        <path id="p1" d="M60 45L190 105"/><path id="p2" d="M60 165L190 105"/><path id="p3" d="M190 105L330 105"/>
+        <path id="p4" d="M330 105L470 105"/><path id="p5" d="M470 105L590 45"/><path id="p6" d="M470 105L590 165"/>
+      </g>
+      <circle class="pk" r="5"><animateMotion dur="2.2s" repeatCount="indefinite"><mpath href="#p1"/></animateMotion></circle>
+      <circle class="pk" r="5"><animateMotion dur="2.6s" begin="-1s" repeatCount="indefinite"><mpath href="#p2"/></animateMotion></circle>
+      <circle class="pk" r="5"><animateMotion dur="1.8s" repeatCount="indefinite"><mpath href="#p3"/></animateMotion></circle>
+      <circle class="pk" r="5"><animateMotion dur="2s" begin="-.7s" repeatCount="indefinite"><mpath href="#p4"/></animateMotion></circle>
+      <circle class="pk" r="5"><animateMotion dur="2.4s" repeatCount="indefinite"><mpath href="#p5"/></animateMotion></circle>
+      <circle class="pk" r="5"><animateMotion dur="2.8s" begin="-1.4s" repeatCount="indefinite"><mpath href="#p6"/></animateMotion></circle>
+      <g class="tn"><rect x="28" y="27" width="64" height="36" rx="8"/><text x="60" y="50">PC 1</text></g>
+      <g class="tn"><rect x="28" y="147" width="64" height="36" rx="8"/><text x="60" y="170">PC 2</text></g>
+      <g class="tn"><rect x="158" y="87" width="64" height="36" rx="8"/><text x="190" y="110">Switch</text></g>
+      <g class="tn"><rect x="298" y="87" width="64" height="36" rx="8"/><text x="330" y="110">Routeur</text></g>
+      <g class="tn"><rect x="438" y="87" width="64" height="36" rx="18"/><text x="470" y="110">Internet</text></g>
+      <g class="tn"><rect x="558" y="27" width="64" height="36" rx="8"/><text x="590" y="50">Serveur</text></g>
+      <g class="tn"><rect x="558" y="147" width="64" height="36" rx="8"/><text x="590" y="170">Mobile</text></g>
+    </svg>
+    <div class="osi">
+      <div class="layers" id="couches"></div>
+      <div class="detail" id="detail" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap reveal">
+    <h2>Projets</h2>
+    <p class="lead">Touche un projet pour voir les détails. Chaque projet affiche son état d’avancement.</p>
+    <div class="projects" id="projets"></div>
+  </div>
+</section>
+
+<div class="bande" aria-hidden="true"></div>
+
+<section id="path">
+  <div class="wrap reveal">
+    <h2>Parcours</h2>
+    <h3 class="sous">Certifications et badges</h3>
+    <div class="certifs" id="certifs"></div>
+    <h3 class="sous">Formations</h3>
+    <div class="timeline" id="parcours"></div>
+  </div>
+</section>
+
+<section id="engagements">
+  <div class="wrap reveal">
+    <h2>Engagements</h2>
+    <div class="certifs">
+      <div class="certif"><span class="ico" style="background:var(--a);color:var(--onA)">TC</span><div><small>IAI-Togo</small><strong>Membre du Tech Communities Club</strong></div></div>
+      <div class="certif"><span class="ico" style="background:var(--a);color:var(--onA)">&lt;/&gt;</span><div><small>IAI-Togo</small><strong>Membre du Club de programmation</strong></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap reveal">
+    <h2>Contact</h2>
+    <p class="lead">Un projet, une question ? Écris-moi, ton message s’ouvrira dans ta messagerie.</p>
+    <form id="form" novalidate>
+      <label>Nom<input name="nom" autocomplete="name"><span class="err"></span></label>
+      <label>E-mail<input name="mail" type="email" autocomplete="email"><span class="err"></span></label>
+      <label>Message<textarea name="msg" rows="5"></textarea><span class="err"></span></label>
+      <button class="btn" type="submit">Envoyer le message</button>
+    </form>
+    <div class="social">
+      <a href="mailto:pierricklocoh19@gmail.com">pierricklocoh19@gmail.com</a>
+      <a href="tel:+22891624195">+228 91 62 41 95</a>
+      <a href="https://github.com/Elpierro19-prog" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/elpierro19/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>© <span id="annee"></span> LOCOH Eco Pierrick Evrard.</footer>
+
+<div id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitre">
+  <div class="box">
+    <button id="fermer" aria-label="Fermer">×</button>
+    <h3 id="mTitre"></h3>
+    <p id="mTexte"></p>
+    <div class="tags" id="mTags"></div>
+    <div id="mZone"></div>
+    <div class="btns" style="margin-top:22px"><a class="btn" id="mLien" href="#" target="_blank" rel="noopener">Voir le code</a></div>
+  </div>
+</div>
+<div id="toast" role="status"></div>
+<script src="js/main.js"></script>
+<script src="js/code.js"></script>
+<script src="js/jeux.js"></script>
+</body>
+</html>
