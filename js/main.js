@@ -1,6 +1,6 @@
 // Mes données : à modifier ici
 const EMAIL = "pierricklocoh19@gmail.com";
-const roles = ["développeur en formation", "passionné de réseaux", "curieux de vente en ligne"];
+const roles = ["futur développeur", "intéressé par les réseaux", "curieux d’e-commerce"];
 
 const competences = [
   {n:"Algorithmique", c:"Programmation", l:90, i:"Alg", bg:"#1E1B16", fg:"#F0B429"},
@@ -20,11 +20,11 @@ const competences = [
 ];
 
 const projets = [
-  {t:"Tableau de bord des résultats", st:"Terminé", d:"Une application React qui affiche le classement, les statistiques et le podium des résultats d’une promotion de 48 étudiants, à partir des notes de chaque UE.", tags:["React","JavaScript","Statistiques"], url:"https://github.com/Elpierro19-prog"},
-  {t:"Snake", st:"Terminé", d:"Le jeu du serpent en Python avec la bibliothèque turtle : menu avec trois niveaux de difficulté, score affiché, détection des murs et du corps, et un écran de fin pour recommencer.", tags:["Python","Jeu","Logique"], url:"https://github.com/Elpierro19-prog"},
-  {t:"Devine le nombre", st:"Terminé", d:"Un jeu en C pour deviner un nombre : trois modes (1 à 20, 1 à 50, 1 à 100) avec un nombre de tentatives limité, des indices plus grand ou plus petit, et une vérification des saisies.", tags:["C","Jeu","Algorithmique"], url:"https://github.com/Elpierro19-prog"},
-  {t:"CotisPro", st:"En construction", d:"Suivi des membres et des cotisations d’une association : liste des membres, paiements, retards et bilan, avec un tableau de bord clair.", tags:["Python","SQL"], url:"https://github.com/Elpierro19-prog"},
-  {t:"Caisse et stock d’une boutique familiale", st:"Idée", d:"Informatiser une boutique qui vend au quotidien sans outil numérique : enregistrer les ventes, suivre le stock et les dettes des clients, voir le bilan de la journée.", tags:["Python","SQL","E-commerce"], url:"https://github.com/Elpierro19-prog"}
+  {t:"Tableau de bord des résultats", st:"Terminé", d:"Une petite application React pour consulter les résultats d’une promotion de 48 étudiants : classement, podium et statistiques par UE.", tags:["React","JavaScript","Statistiques"], url:"https://github.com/Elpierro19-prog"},
+  {t:"Snake", st:"Terminé", d:"Mon Snake en Python, fait avec turtle. Trois niveaux de vitesse, un score, et la partie s’arrête si le serpent touche un mur ou son propre corps.", tags:["Python","Jeu","Logique"], url:"https://github.com/Elpierro19-prog"},
+  {t:"Devine le nombre", st:"Terminé", d:"Un jeu en C : il faut trouver le nombre avant d’épuiser ses essais. Il y a trois niveaux, et le programme refuse les saisies qui ne sont pas des nombres.", tags:["C","Jeu","Algorithmique"], url:"https://github.com/Elpierro19-prog"},
+  {t:"CotisPro", st:"En construction", d:"Un outil pour suivre les membres d’une association : qui a payé sa cotisation, qui est en retard, et le bilan.", tags:["Python","SQL"], url:"https://github.com/Elpierro19-prog"},
+  {t:"Caisse et stock d’une boutique familiale", st:"Idée", d:"Une idée que je veux réaliser : aider une boutique qui travaille sans outil numérique à noter ses ventes, suivre son stock et les dettes des clients.", tags:["Python","SQL","E-commerce"], url:"https://github.com/Elpierro19-prog"}
 ];
 
 const certifications = [
@@ -33,10 +33,10 @@ const certifications = [
 ];
 
 const parcours = [
-  {y:"2026 – aujourd’hui", t:"2e année d’informatique, IAI-Togo", d:"Bases de données, programmation orientée objet, sécurité, cryptographie et réseaux."},
+  {y:"2026 – aujourd’hui", t:"2e année d’informatique, IAI-Togo", d:"Au programme : bases de données, programmation orientée objet, sécurité, cryptographie et réseaux."},
   {y:"2025 – aujourd’hui", t:"Formation Cisco CCNA", d:"Commutation, VLAN, modèles OSI et TCP/IP, configuration avec Cisco IOS."},
-  {y:"Formation suivie", t:"Formation e-commerce", d:"Vendre en ligne : créer et gérer une activité de commerce électronique.", hot:true},
-  {y:"2025 – 2026", t:"1re année d’informatique, IAI-Togo", d:"Admis avec 60 crédits sur 60, moyenne de 16,35/20, premier sur 48 étudiants."},
+  {y:"Formation suivie", t:"Formation e-commerce", d:"Comment créer et gérer une activité de vente en ligne.", hot:true},
+  {y:"2025 – 2026", t:"1re année d’informatique, IAI-Togo", d:"Année validée avec 16,35 de moyenne et les 60 crédits. J’ai terminé premier sur 48."},
   {y:"2024 – 2025", t:"Baccalauréat série C4, 2e partie", d:"Lycée Agoè-Nyivé Centre, mention Assez Bien."},
   {y:"2023 – 2024", t:"Baccalauréat série C4, 1re partie", d:"Lycée Agoè-Nyivé Centre, mention Bien."}
 ];
@@ -146,7 +146,7 @@ $("#certifs").innerHTML = certifications.map(c =>
   `<div class="certif"><span class="ico" style="background:${c.bg};color:${c.fg}">${c.i}</span><div><small>${c.o}</small><strong>${c.t}</strong></div></div>`
 ).join("");
 $("#parcours").innerHTML = parcours.map(s =>
-  `<div class="step${s.hot ? " hot" : ""}"><small>${s.y}</small><h3>${s.t}</h3><p>${s.d}</p></div>`
+  `<div class="step${""}"><small>${s.y}</small><h3>${s.t}</h3><p>${s.d}</p></div>`
 ).join("");
 
 $("#couches").innerHTML = couches.map((o, i) => `<button class="layer" data-i="${i}"><b>${o[0]}</b>${o[1]}</button>`).join("");
@@ -169,14 +169,14 @@ $("#form").onsubmit = e => {
   const f = e.target;
   const v = {nom: f.nom.value.trim(), mail: f.mail.value.trim(), msg: f.msg.value.trim()};
   const erreurs = {
-    nom: v.nom ? "" : "Indique ton nom.",
-    mail: /^\S+@\S+\.\S+$/.test(v.mail) ? "" : "Entre une adresse e-mail valide.",
-    msg: v.msg.length >= 10 ? "" : "Écris au moins 10 caractères."
+    nom: v.nom ? "" : "Indiquez votre nom.",
+    mail: /^\S+@\S+\.\S+$/.test(v.mail) ? "" : "Entrez une adresse e-mail valide.",
+    msg: v.msg.length >= 10 ? "" : "Écrivez au moins 10 caractères."
   };
   ["nom", "mail", "msg"].forEach(k => f[k].nextElementSibling.textContent = erreurs[k]);
   if (Object.values(erreurs).some(Boolean)) return;
   location.href = `mailto:${EMAIL}?subject=${encodeURIComponent("Message de " + v.nom)}&body=${encodeURIComponent(v.msg + "\n\n" + v.mail)}`;
-  toast("Ta messagerie s’ouvre, il reste à envoyer.");
+  toast("Votre messagerie s’ouvre, il reste à envoyer.");
   f.reset();
 };
 // Copie l’e-mail ou le numéro au clic, au cas où la messagerie ne s’ouvre pas

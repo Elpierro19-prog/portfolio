@@ -25,7 +25,7 @@ function ligne(...elements) {
 function snake() {
   arreter();
   $(".box").classList.add("jeu");
-  zone.innerHTML = '<p>Choisis un niveau, puis utilise les flèches, ou glisse le doigt sur le jeu.</p><div class="ligne" id="niveaux"></div><p id="score" style="text-align:center">SCORE : 0</p><canvas width="580" height="580"></canvas><div class="croix"><span></span><button type="button" data-d="haut">▲</button><span></span><button type="button" data-d="gauche">◀</button><button type="button" data-d="bas">▼</button><button type="button" data-d="droite">▶</button></div>';
+  zone.innerHTML = '<p>Choisissez un niveau, puis utilisez les flèches ou glissez le doigt.</p><div class="ligne" id="niveaux"></div><p id="score" style="text-align:center">SCORE : 0</p><canvas width="580" height="580"></canvas><div class="croix"><span></span><button type="button" data-d="haut">▲</button><span></span><button type="button" data-d="gauche">◀</button><button type="button" data-d="bas">▼</button><button type="button" data-d="droite">▶</button></div>';
   const ctx = zone.querySelector("canvas").getContext("2d");
   const N = 29, pas = {haut: [0, -1], bas: [0, 1], gauche: [-1, 0], droite: [1, 0]};
   let corps, pomme, dir, suivante, score, fini = true;
@@ -50,7 +50,7 @@ function snake() {
       clearInterval(minuteur); fini = true;
       ctx.fillStyle = "#fff"; ctx.font = "bold 48px sans-serif"; ctx.textAlign = "center";
       ctx.fillText("GAME OVER", 290, 280);
-      ctx.font = "26px sans-serif"; ctx.fillText("Choisis un niveau pour recommencer", 290, 330);
+      ctx.font = "26px sans-serif"; ctx.fillText("Choisissez un niveau pour recommencer", 290, 330);
       return;
     }
     corps = [tete, ...reste];
@@ -91,12 +91,12 @@ function snake() {
 // Devine le nombre : mêmes modes et messages que Devine.c
 function devine() {
   arreter();
-  zone.innerHTML = '<p><strong>BIENVENUE DANS LE JEU DE ELPIERRO_19 🎮</strong></p><p>Choisis un mode de jeu :</p><div class="ligne" id="modes"></div><div id="partie"></div>';
+  zone.innerHTML = '<p><strong>BIENVENUE DANS LE JEU DE ELPIERRO_19 🎮</strong></p><p>Choisissez un mode de jeu :</p><div class="ligne" id="modes"></div><div id="partie"></div>';
   const partie = zone.querySelector("#partie");
   const jouer = (max, limite) => {
     const secret = Math.floor(Math.random() * max) + 1;
     let essais = 0;
-    partie.innerHTML = `<p>J'ai choisi un nombre entre 1 et ${max}. Tu as ${limite} tentatives.</p><form class="ligne" style="display:flex;max-width:none"><input inputmode="numeric" aria-label="Ton nombre"><button class="btn" type="submit">Valider</button></form><p id="reponse" role="status"></p>`;
+    partie.innerHTML = `<p>J'ai choisi un nombre entre 1 et ${max}. Vous avez ${limite} tentatives.</p><form class="ligne" style="display:flex;max-width:none"><input inputmode="numeric" aria-label="Votre nombre"><button class="btn" type="submit">Valider</button></form><p id="reponse" role="status"></p>`;
     const champ = partie.querySelector("input"), reponse = partie.querySelector("#reponse");
     partie.querySelector("form").onsubmit = e => {
       e.preventDefault();
@@ -106,14 +106,14 @@ function devine() {
       if (n < 1 || n > max) return reponse.textContent = `Erreur : ${n} est hors de l'intervalle [1 ; ${max}].`;
       essais++;
       if (n === secret || essais === limite) {
-        reponse.textContent = n !== secret ? `Perdu ! Le nombre correct était : ${secret}. Choisis un mode pour rejouer.`
+        reponse.textContent = n !== secret ? `Perdu ! Le nombre correct était : ${secret}. Choisissez un mode pour rejouer.`
           : essais === 1 ? "INCROYABLE ! Trouvé du PREMIER coup !"
-          : `Bravo ! Tu as trouvé le nombre en ${essais} tentatives. Choisis un mode pour rejouer.`;
+          : `Bravo ! Vous avez trouvé le nombre en ${essais} tentatives. Choisissez un mode pour rejouer.`;
         partie.querySelector("form").remove();
         return;
       }
       reponse.textContent = (n < secret ? "Trop petit : le nombre est PLUS GRAND." : "Trop grand : le nombre est PLUS PETIT.") +
-        (essais === limite - 1 ? " ATTENTION : il te reste UNE SEULE tentative !" : "");
+        (essais === limite - 1 ? " ATTENTION : il vous reste UNE SEULE tentative !" : "");
     };
     champ.focus();
   };
